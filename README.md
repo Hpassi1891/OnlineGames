@@ -4,6 +4,8 @@ A co-op adventure for exactly two people, each on their own phone. You are Dot a
 
 It runs in the browser, so there is nothing to install. One player starts a room and sends the link. The other opens it.
 
+**Play:** https://hpassi1891.github.io/OnlineGames/ (works once GitHub Pages is on, see below)
+
 ## The chapters
 
 Every chapter gives you new gadgets, and each player gets a different half of the answer.
@@ -22,7 +24,7 @@ Between chapters there are three short games against each other: Button Rush, Ho
 
 ## Put it online
 
-**GitHub Pages (free, no server).** The repository has to be public on a free GitHub account. In the repository, open Settings, then Pages. Under "Build and deployment" choose "Deploy from a branch", pick `main` and `/ (root)`, and save. After a minute the game is at `https://<your name>.github.io/<repository name>/`.
+**GitHub Pages (free, no server).** The repository has to be public on a free GitHub account. In the repository, open Settings, then Pages. Under "Build and deployment" choose "Deploy from a branch", pick `main` and `/ (root)`, and save. After a minute or two the game is at the link above.
 
 Here the two phones talk directly to each other. The free public [PeerJS](https://peerjs.com) service introduces them.
 
