@@ -1,0 +1,9 @@
+{
+  "name": "odd-pair",
+  "version": "1.0.0",
+  "description": "A two-phone online co-op adventure about two mismatched socks",
+  "type": "module",
+  "scripts": { "start": "node server.js", "test": "node --test test/sim.test.js test/net.test.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Odd Pair: a two-phone adventure</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Two mismatched socks, two phones, one way home. A co-op game for exactly two players.">
+<meta property="og:title" content="Odd Pair: come and be my other sock">
+<meta property="og:description" content="A co-op adventure for exactly two people. Open the link on your phone to join.">
+<meta name="theme-color" content="#5fb4d6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="lobby">
+  <canvas id="line" aria-hidden="true"></canvas>
+  <section class="page" id="home">
+    <h1>Odd Pair</h1>
+    <p class="lead">Two mismatched socks. Two phones. One way home.</p>
+    <div class="stack">
+      <button class="big" id="make">Start a room</button>
+      <form id="joinForm">
+        <label for="code">Have a code?</label>
+        <span class="row"><input id="code" name="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE"><button class="mid" type="submit">Join</button></span>
+      </form>
+      <button class="link" id="solo">Play together on one keyboard</button>
+    </div>
+  </section>
+  <section class="page" id="wait" hidden>
+    <h2 id="waitTitle">Invite your other sock</h2>
+    <p class="code" id="codeBig" aria-label="Room code"></p>
+    <p id="waitText" role="status"></p>
+    <div class="stack"><button class="big" id="share">Send the invite</button><button class="link" id="leave1">Leave room</button></div>
+  </section>
+  <section class="page wide" id="room" hidden>
+    <div class="pick" id="pick">
+      <button class="sock dot" data-who="0"><canvas width="200" height="220"></canvas><b>Dot</b><span></span></button>
+      <button class="sock stripe" data-who="1"><canvas width="200" height="220"></canvas><b>Stripe</b><span></span></button>
+    </div>
+    <div class="chapters">
+      <h2>Pick a chapter</h2>
+      <div id="list"></div>
+      <p id="roomText" role="status"></p>
+      <div class="row"><button class="big" id="start">Play</button><button class="link" id="leave2">Leave room</button></div>
+    </div>
+  </section>
+</main>
+
+<div id="stage" hidden>
+  <canvas id="view"></canvas>
+  <div id="hint" role="status"></div>
+  <div id="score" hidden></div>
+  <div id="card" hidden></div>
+  <div id="wait2" hidden><span>Connecting...</span></div>
+  <div id="stick"><i></i><b id="knob"></b></div>
+  <button id="act" class="pad" data-r="118" data-b="26" tabindex="-1">ACT</button>
+  <button id="jump" class="pad" data-r="22" data-b="66" tabindex="-1">JUMP</button>
+  <nav class="ui" id="tools">
+    <button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+    <button id="help" aria-label="Show the hint again">?</button>
+    <button id="smile" aria-label="Say something" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c2 2.4 5 2.4 7 0M9.3 9.6v.2M14.7 9.6v.2"/></svg></button>
+    <span id="says" hidden><button data-e="1">Look!</button><button data-e="2" aria-label="Love">♥</button><button data-e="3">Ha!</button><button data-e="4">Help</button></span>
+  </nav>
+  <div id="pause" class="ui" hidden>
+    <div class="sheet"><h2>Paused? Your partner is not.</h2>
+      <button class="mid" id="resume">Keep playing</button>
+      <button class="mid" id="redo">Both restart from checkpoint</button>
+      <button class="mid" id="mute"></button>
+      <button class="mid" id="quit">Back to chapters</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
