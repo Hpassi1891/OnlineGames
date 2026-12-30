@@ -4,8 +4,6 @@ A co-op adventure for exactly two people, each on their own phone. You are Dot a
 
 It runs in the browser, so there is nothing to install. One player starts a room and sends the link. The other opens it.
 
-**Play:** https://hpassi1891.github.io/OnlineGames/ (works once GitHub Pages is on, see below)
-
 ## The chapters
 
 Every chapter gives you new gadgets, and each player gets a different half of the answer.
@@ -24,11 +22,11 @@ Between chapters there are three short games against each other: Button Rush, Ho
 
 ## Put it online
 
-**GitHub Pages (free, no server).** The repository has to be public on a free GitHub account. In the repository, open Settings, then Pages. Under "Build and deployment" choose "Deploy from a branch", pick `main` and `/ (root)`, and save. After a minute or two the game is at the link above.
+**Render (recommended).** [Deploy to Render](https://render.com/deploy?repo=https://github.com/Hpassi1891/OnlineGames), sign in, and confirm. `render.yaml` holds the settings. The game is then at the `onrender.com` address Render shows. Render runs `server.js`, which serves the game and passes messages between the phones, so it also works on mobile networks that refuse direct connections. A free server goes to sleep after about 15 minutes without players, and the next visit takes about a minute to wake it.
 
-Here the two phones talk directly to each other. The free public [PeerJS](https://peerjs.com) service introduces them.
+`region` in `render.yaml` is set to Singapore. Change it before you deploy if the players live elsewhere: a closer server means less delay.
 
-**With the relay server.** Some mobile networks refuse direct connections. If you keep seeing "Still connecting", run `server.js` on any Node host instead. It serves the game and passes messages between the phones, and the game notices by itself. `render.yaml` sets this up on [Render](https://render.com): choose New, then Blueprint, and select this repository.
+**GitHub Pages (no server).** In the repository, open Settings, then Pages. Under "Build and deployment" choose "Deploy from a branch", pick `main` and `/ (root)`, and save. The game is then at https://hpassi1891.github.io/OnlineGames/. Here the two phones talk directly to each other, and the free public [PeerJS](https://peerjs.com) service introduces them. Some mobile networks block that; if you keep seeing "Still connecting", use Render.
 
 ## Run it on your computer
 
@@ -55,7 +53,7 @@ Open http://localhost:8080. On a computer you can also choose "Play together on 
 
 ## Tests
 
-`npm test` plays every chapter from start to finish with scripted players, mashes buttons in every level, and runs two copies of the game over a pretend network with delay and lost messages.
+`npm test` plays every chapter from start to finish with scripted players, mashes buttons in every level, and runs two copies of the game over a pretend network with delay and lost messages. It also checks the server.
 
 `node test/e2e.mjs relay ui` does the same with two real phone-sized browsers. It needs Playwright. The other parts are `reload` and any chapter number, and `peer` instead of `relay` tests direct connections.
 

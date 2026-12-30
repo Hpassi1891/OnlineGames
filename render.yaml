@@ -3,5 +3,8 @@ services:
     name: odd-pair
     runtime: node
     plan: free
+    # Pick the one nearest the players: singapore, frankfurt, oregon, ohio or virginia.
+    # It is fixed once the service exists.
+    region: singapore
     buildCommand: npm install
     startCommand: npm start

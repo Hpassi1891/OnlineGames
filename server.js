@@ -28,7 +28,9 @@ export function createServer({ relay = true } = {}) {
 
   const wss = new WebSocketServer({ noServer: true, maxPayload: 64 * 1024 });
   server.on('upgrade', (req, sock, head) => {
-    const u = new URL(req.url, 'http://x'), code = u.searchParams.get('room') || '', role = u.searchParams.get('role');
+    sock.on('error', () => sock.destroy());
+    let u; try { u = new URL(req.url, 'http://x'); } catch { sock.destroy(); return; }
+    const code = u.searchParams.get('room') || '', role = u.searchParams.get('role');
     if (u.pathname !== '/relay' || !/^[A-Z]{5}$/.test(code) || !['host', 'guest'].includes(role) || (!rooms.has(code) && rooms.size >= MAX_ROOMS)) { sock.destroy(); return; }
     wss.handleUpgrade(req, sock, head, (ws) => join(ws, code, role));
   });
