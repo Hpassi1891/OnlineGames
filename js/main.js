@@ -13,7 +13,7 @@ import * as sound from './view/sound.js';
 const $ = (id) => document.getElementById(id);
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('oddpair.' + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('oddpair.' + k, JSON.stringify(v)); } catch { /* private mode */ } } };
 const NAMES = ['Dot', 'Stripe'];
-const VERSION = 1;
+const VERSION = 2;
 
 let link = null, host = false, ses = null, solo = null, me = 0;
 let hostRole = 0, chapter = store.get('next', 1), mates = false, inGame = false, syncTimer = 0;

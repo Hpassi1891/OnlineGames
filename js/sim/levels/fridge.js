@@ -5,7 +5,7 @@ import { kill } from '../sim.js';
 
 export default function fridge() {
   const b = builder(), { s, spk, btn, mov, e, cp, say, deco } = b, G = 24, H = 17;
-  const plate = (pol, x, w, y, up) => e('mag', { pol, x, w, y, h: 0.4, up: up ? 1 : 0, r: up ? 5.4 : 4.6 });
+  const plate = (pol, x, w, y, up) => e('mag', { pol, x, w, y, h: 0.4, up: up ? 1 : 0, r: 5.4 });
   s(-3, 0, 3, 36);
   // Room 1: like colours push
   s(0, G, 16, 8); s(16, H, 8.2, 16); cp(3, G);
@@ -14,11 +14,11 @@ export default function fridge() {
   // Room 2: two lanes, hanging from the opposite colour
   cp(17, H);
   plate(0, 18.6, 1.8, H, 1);
-  s(21.5, 11, 16, 1, 'metal'); s(21.5, 4, 16, 1.4, 'metal');
-  const row = (y, a) => [[22.2, 4.2], [26.4, 1.4], [27.8, 3.4], [31.2, 1.4], [32.6, 2.9]].forEach(([x, w], i) => plate(i % 2 ? 1 - a : a, x, w, y, 0));
-  row(12, 0); row(5.4, 1);
+  s(21.5, 11, 16, 1, 'metal'); s(21.5, 4, 16, 1, 'metal');
+  const row = (y, a) => [[22.2, 4.4], [26.6, 1], [27.6, 3.8], [31.4, 1], [32.4, 3.1]].forEach(([x, w], i) => plate(i % 2 ? 1 - a : a, x, w, y, 0));
+  row(12, 0); row(5, 1);
   s(34, H, 10, 16); s(24.2, H + 1, 9.8, 15);
-  spk(24.3, H + 0.5, 9.6, 0.5, 'ice'); spk(24.6, 10.5, 9.3, 0.5, 'ice');
+  spk(24.3, H + 0.7, 9.6, 0.3, 'ice'); spk(24.6, 10.7, 9.3, 0.3, 'ice');
   btn('lo', 35.4, H, { latch: 1, who: 1 }); btn('hi', 35.4, 11, { latch: 1, who: 0 });
   s(39, 0, 1, 12); mov('lo&hi', 39, 12, 1, 5, 0, -5, { look: 'door' });
   say(17, 23, 'Bounce off the dotted plate to reach the top lane.', 'You take the low lane. Dot goes high.');
@@ -39,15 +39,18 @@ export default function fridge() {
   b.goal(72, 0, 4, 3);
   deco('letter', 4, 14, 1, { c: 'A' }); deco('letter', 10, 12, 1, { c: 'M' }); deco('letter', 25, 8, 0.8, { c: 'Z' }); deco('letter', 46, 8, 1, { c: '7' }); deco('letter', 54, 6, 1, { c: 'Q' }); deco('list', 13, 14, 1);
   return b.done({
-    title: 'Fridge Door', kit: 'mag', theme: 'fridge', width: 81, bottom: 33, x: { it: 0, side: 0 },
+    title: 'Fridge Door', kit: 'mag', theme: 'fridge', width: 81, bottom: 33, x: { it: 0, side: 0, up: 0 },
     lines: ['I feel weirdly drawn to you.', 'That is just physics, Dot.'],
     respawn(st, lv, p) {
       const q = st.p[1 - p.i], l = st.ents[lv.ids.lift];
       if (l.y <= l.y1) return { x: 70 * T, y: 3 * T };
       if (st.cp === lv.cps.length - 1 && !q.dead && q.on === l.i + 1) return { x: l.x + l.w / 2, y: l.y - 4 };
+      if (st.cp === 1 && !p.i && st.x.up) return { x: 23 * T, y: 11 * T }; // no need to bounce up again
       return null;
     },
     tick(st, lv, ev) {
+      const d = st.p[0];
+      if (st.cp === 1 && !d.dead && d.on !== -1 && d.x > 21.5 * T && d.y < 11 * T) st.x.up = 1;
       const l = st.ents[lv.ids.lift];
       if (st.p[0].dead && st.p[1].dead && l.y > l.y1) { l.y = l.y0; st.pr.length = 0; }
       const up = l.y < l.y0 - 1.5 * T && l.y > l.y1 + T;

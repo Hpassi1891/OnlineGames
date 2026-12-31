@@ -439,14 +439,17 @@ const KITS = {
     p.mag = inp & A ? 1 : 0;
     if (pressed & A) ev.push({ k: 'magnet', x: p.x + p.w / 2, y: p.y, i: p.i });
     if (!p.mag) return;
-    const cx = p.x + p.w / 2, cy = p.y + p.h / 2;
+    if (pressed & A) p.cool = 0;
+    const cx = p.x + p.w / 2;
     for (const m of st.ents) {
       if (m.k !== 'mag' || cx < m.x - 4 || cx > m.x + m.w + 4) continue;
       const away = m.up ? m.y - (p.y + p.h) : p.y - (m.y + m.h); // distance out of the plate's face
       if (away < -4 || away > m.r) continue;
       const push = p.i === m.pol, n = m.up ? -1 : 1; // n: direction out of the face
-      if (push) { p.vy = clamp(p.vy + n * 1.35, -13.5, 13); p.jmp = 0; }
-      else { p.vy = clamp(p.vy - n * 1.15, -9, 9); if (away < 8) p.vy = -n * 1.2; }
+      // Ceilings forgive a clumsy thumb: a fresh grab catches hard and a late release costs
+      // little. Holding on past a whole plate that pushes still drops you, until you grab again.
+      if (push) { p.vy = clamp(p.vy + n * (m.up ? 1.35 : 0.4), -13.5, 13); p.jmp = 0; if (!m.up) p.cool = p.cool > 16 ? 90 : p.cool + 5; }
+      else { p.vy = clamp(p.vy - n * (m.up ? 1.15 : p.cool > 16 ? 0 : 2.2), -9, 9); if (away < 8) p.vy = -n * 1.2; }
     }
   },
 

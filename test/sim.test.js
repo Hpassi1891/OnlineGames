@@ -67,3 +67,32 @@ test('restart puts both players back at the checkpoint with a fresh room', () =>
   assert.equal(st.cp, 2);
   assert.ok(Math.abs(st.p[0].x - st.p[1].x) < 60);
 });
+
+test('hanging in Fridge Door forgives late thumbs, but never letting go still drops you', () => {
+  // A lone player runs right along a lane, `late` frames behind at every plate edge.
+  const cross = (who, late, letGo, x0 = 22.3) => {
+    const st = initState(3, 7, 1), p = st.p[who], q = st.p[1 - who], held = [];
+    q.x = 18 * 40; p.x = x0 * 40 - 13; p.y = (who ? 17 : 11) * 40 - 37;
+    const wrong = st.ents.filter((e) => e.k === 'mag' && !e.up && e.pol === who && (e.y > 8 * 40) === !!who);
+    for (let f = 0; f < 400; f++) {
+      const c = p.x + 13; held.push(!letGo || !wrong.some((m) => c > m.x - 6 && c < m.x + m.w + 6));
+      const inp = f < 30 ? 32 : 2 | (held[f - late] ? 32 : 0);
+      step(st, who ? 0 : inp, who ? inp : 0);
+      if (p.dead) return false;
+      if (p.on !== -1 && c > 34.4 * 40) return true;
+    }
+    return false;
+  };
+  for (const who of [0, 1]) {
+    for (const late of [0, 3, 6]) assert.ok(cross(who, late, true), `player ${who} falls when ${late} frames late`);
+    for (let x = 21.8; x < 24; x += 0.05) assert.ok(!cross(who, 0, false, x), `player ${who} can cross without letting go from ${x}`);
+  }
+});
+
+test('in Fridge Door Dot comes back in the top lane after getting there once', () => {
+  const st = initState(3, 7, 1), p = st.p[0];
+  p.x = 22.5 * 40; p.y = 11 * 40 - 37; for (let f = 0; f < 5; f++) step(st, 0, 0);
+  assert.ok(p.on !== -1); p.x = 26 * 40; p.y = 10 * 40;
+  for (let f = 0; f < 200; f++) step(st, 0, 0);
+  assert.equal(st.snag[0], 1); assert.ok(p.y < 11 * 40 && p.x > 21.5 * 40 && !p.dead);
+});
